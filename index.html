@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🗺️ 10天9夜台灣環島完美行程規劃 & 互動遊戲 & AI語音系統</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Card Flip Effects */
+    .perspective {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-gradient-to-tr from-teal-500 to-emerald-400 p-2 rounded-xl text-slate-900">
+          <i data-lucide="map" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold bg-gradient-to-r from-teal-400 to-emerald-300 bg-clip-text text-transparent">台灣環島 planner</h1>
+          <p class="text-xs text-slate-400">10天9夜 逆時針極致山海之旅</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span class="text-xs bg-slate-800 px-3 py-1.5 rounded-full text-slate-300 border border-slate-700 flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          台中出發
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative bg-slate-950 overflow-hidden py-12 border-b border-slate-800">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute -top-48 -left-48 w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-48 -right-48 w-96 h-96 bg-emerald-500 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="lg:flex lg:items-center lg:justify-between gap-8">
+        <div class="max-w-2xl mb-8 lg:mb-0">
+          <span class="inline-block px-3 py-1 text-xs font-semibold text-teal-400 bg-teal-950/50 border border-teal-800/50 rounded-full mb-3">10-Day Loop</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
+            擁抱太平洋的風，踏上<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400">一生必去一次的台灣環島</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mb-6 leading-relaxed">
+            這是一份為你量身打造的逆時針環島行程！現在更全新升級「AI 智能語音整合系統」，可以為你語音播報行程、與 AI 導遊直接語音對話！
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchTab('planner')" class="px-5 py-2.5 bg-teal-500 hover:bg-teal-600 text-slate-900 font-semibold rounded-lg transition flex items-center text-sm gap-2 shadow-lg shadow-teal-500/20">
+              <i data-lucide="compass" class="w-4 h-4"></i> 行程規劃助手
+            </button>
+            <button onclick="switchTab('game')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition flex items-center text-sm gap-2 shadow-lg shadow-indigo-600/20">
+              <i data-lucide="gamepad-2" class="w-4 h-4"></i> 環島配對遊戲
+            </button>
+            <button onclick="switchTab('voice')" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg transition flex items-center text-sm gap-2 shadow-lg shadow-rose-600/20">
+              <i data-lucide="mic" class="w-4 h-4"></i> AI 語音導遊
+            </button>
+          </div>
+        </div>
+        <!-- Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:w-1/2">
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-teal-400 mb-1"><i data-lucide="milestone" class="w-5 h-5"></i></div>
+            <div class="text-xl font-bold text-white">~1,000 km</div>
+            <div class="text-xs text-slate-400">預估總里程</div>
+          </div>
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 mb-1"><i data-lucide="calendar-range" class="w-5 h-5"></i></div>
+            <div class="text-xl font-bold text-white">10 天 9 夜</div>
+            <div class="text-xs text-slate-400">完美的旅行長度</div>
+          </div>
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-cyan-400 mb-1"><i data-lucide="mic-2" class="w-5 h-5"></i></div>
+            <div class="text-xl font-bold text-white">Gemini AI</div>
+            <div class="text-xs text-slate-400">雙向語音互動</div>
+          </div>
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+            <div class="text-indigo-400 mb-1"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+            <div class="text-xl font-bold text-white">100% 樂趣</div>
+            <div class="text-xs text-slate-400">學習與旅遊兼備</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <div class="bg-slate-950 border-b border-slate-800/80 sticky top-16 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-6 overflow-x-auto custom-scrollbar">
+      <button id="tab-btn-planner" onclick="switchTab('planner')" class="py-4 px-2 border-b-2 border-teal-500 text-teal-400 font-bold text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap">
+        <i data-lucide="map-pinned" class="w-4 h-4"></i> 🗺️ 十天環島行程規劃
+      </button>
+      <button id="tab-btn-game" onclick="switchTab('game')" class="py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap">
+        <i data-lucide="gamepad-2" class="w-4 h-4"></i> 🎮 環島記憶配對遊戲
+      </button>
+      <button id="tab-btn-voice" onclick="switchTab('voice')" class="py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap">
+        <i data-lucide="mic" class="w-4 h-4"></i> 🎙️ AI 語音導遊 (對話)
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTAINER 1: TRIP PLANNER -->
+  <div id="section-planner" class="block">
+    <!-- Interactive Planner -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10" id="itinerary">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Days Selector -->
+        <div class="lg:col-span-3 lg:sticky lg:top-36 space-y-4">
+          <h3 class="text-sm font-semibold text-slate-400 tracking-wider uppercase mb-3 flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i> 選擇環島天數
+          </h3>
+          <div class="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-3 lg:pb-0 custom-scrollbar whitespace-nowrap lg:whitespace-normal">
+            <div id="day-buttons-container" class="flex lg:flex-col gap-2 w-full">
+              <!-- Injecting with JS -->
+            </div>
+          </div>
+
+          <!-- Quick Tips Widget -->
+          <div class="hidden lg:block bg-slate-950 p-4 rounded-xl border border-slate-800/80 mt-6 text-xs text-slate-400 space-y-3">
+            <div class="font-semibold text-slate-300 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-teal-400"></i>
+              環島實用小指南
+            </div>
+            <p>🚗 逆時針環島可以讓副駕駛座更方便欣賞海景！</p>
+            <p>🎒 台灣東部天氣多變，雨具、防曬與防蚊液必須隨身攜帶。</p>
+            <p>⚠️ 東部部分山區路段通訊不佳，建議事先下載離線地圖。</p>
+          </div>
+        </div>
+
+        <!-- Center & Right: Day Content & Map Visualizer -->
+        <div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-8">
+          
+          <!-- Center: Details -->
+          <div class="md:col-span-7 space-y-6">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-xl relative overflow-hidden" id="day-details-card">
+              
+              <!-- Floating Background Light -->
+              <div class="absolute -top-24 -right-24 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl"></div>
+
+              <div class="flex justify-between items-start mb-6">
+                <div class="w-full">
+                  <div class="flex items-center justify-between">
+                    <span class="text-teal-400 font-mono text-sm tracking-widest uppercase font-semibold" id="detail-day-label">DAY 01</span>
+                    <!-- Day TTS Button -->
+                    <button id="day-tts-btn" onclick="speakCurrentDay()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-teal-400 hover:text-teal-300 rounded-lg border border-slate-700 flex items-center gap-1.5 text-xs transition duration-200">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5" id="tts-icon"></i>
+                      <span id="tts-btn-text">聽取行程導覽</span>
+                    </button>
+                  </div>
+                  <h3 class="text-2xl font-bold text-white mt-2" id="detail-title">台中 ➡️ 彰化 ➡️ 台南</h3>
+                  <div class="flex items-center gap-4 text-slate-400 text-xs mt-2">
+                    <span class="flex items-center gap-1"><i data-lucide="milestone" class="w-3.5 h-3.5"></i> <span id="detail-distance">約 150 km</span></span>
+                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 預估行車 2.5 小時</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Route Map Visualization for Mobile -->
+              <div class="md:hidden w-full h-40 bg-slate-950 rounded-xl mb-6 border border-slate-800 flex items-center justify-center overflow-hidden relative">
+                <div class="absolute inset-0 bg-teal-500/5"></div>
+                <div class="text-center z-10 p-4">
+                  <p class="text-xs text-slate-400 uppercase tracking-widest font-mono">今日行駛路段</p>
+                  <p class="text-sm font-bold text-teal-400 mt-1" id="detail-route-summary">西部沿海/高速公路</p>
+                </div>
+              </div>
+
+              <!-- Daily Itinerary Timeline -->
+              <div class="space-y-6">
+                <div>
+                  <h4 class="text-sm font-semibold text-teal-400 mb-3 flex items-center gap-2">
+                    <i data-lucide="navigation" class="w-4 h-4"></i> 今日行程推薦
+                  </h4>
+                  <ul class="space-y-4 border-l border-slate-800 pl-4 ml-2" id="detail-schedule">
+                    <!-- Dynamic content -->
+                  </ul>
+                </div>
+
+                <!-- Food & Stay -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
+                  <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                    <h5 class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <i data-lucide="utensils" class="w-3.5 h-3.5"></i> 在地美食推薦
+                    </h5>
+                    <p class="text-sm text-slate-300 leading-relaxed" id="detail-food">
+                      阿三肉圓、文章牛肉湯、蜷尾家霜淇淋、阿明豬心冬粉。
+                    </p>
+                  </div>
+                  <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                    <h5 class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <i data-lucide="bed" class="w-3.5 h-3.5"></i> 住宿建議區域
+                    </h5>
+                    <p class="text-sm text-slate-300 leading-relaxed" id="detail-stay">
+                      台南中西區、神農街周邊設計旅店或特色民宿。
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Map/Graphics -->
+          <div class="md:col-span-5 space-y-6">
+            <!-- Taiwan SVG Map Card -->
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 flex flex-col items-center justify-center relative overflow-hidden shadow-xl min-h-[420px]">
+              <div class="absolute top-4 left-4 z-10">
+                <span class="text-xs text-slate-400 uppercase tracking-widest font-semibold flex items-center gap-1">
+                  <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-teal-400"></i>
+                  環島位置圖
+                </span>
+              </div>
+              
+              <!-- Taiwan SVG Map -->
+              <svg class="w-64 h-80 sm:w-72 sm:h-96 text-slate-700 select-none" viewBox="0 0 400 500" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid background lines -->
+                <line x1="50" y1="0" x2="50" y2="500" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="150" y1="0" x2="150" y2="500" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="250" y1="0" x2="250" y2="500" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="350" y1="0" x2="350" y2="500" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="100" x2="400" y2="100" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="200" x2="400" y2="200" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="300" x2="400" y2="300" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="400" x2="400" y2="400" stroke="#1e293b" stroke-width="1" stroke-dasharray="4" />
+
+                <!-- Simple stylized SVG outline of Taiwan -->
+                <path d="M190,40 C210,40 230,50 240,70 C250,90 260,110 270,130 C280,150 290,170 295,190 C300,210 305,230 300,250 C295,270 290,290 280,310 C270,330 260,350 250,370 C240,390 230,410 215,430 C200,450 190,460 185,465 C180,470 178,472 175,470 C172,468 170,460 168,450 C165,430 160,410 155,390 C150,370 142,350 135,330 C128,310 120,290 115,270 C110,250 105,230 110,210 C115,190 120,170 130,150 C140,130 150,110 160,90 C170,70 180,50 190,40 Z" 
+                      class="transition-colors duration-500" 
+                      fill="#1e293b" stroke="#334155" stroke-width="3" id="taiwan-bg-path" />
+
+                <!-- Route Highlights Line Overlay -->
+                <path id="route-highlight-path" d="" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="drop-shadow-[0_0_8px_rgba(20,184,166,0.6)] transition-all duration-700 ease-in-out" />
+
+                <!-- Map Pins / Cities -->
+                <circle cx="155" cy="180" r="6" fill="#f43f5e" class="animate-pulse" id="pin-Taichung" />
+                <text x="145" y="172" fill="#fff" font-size="11" font-weight="bold" class="pointer-events-none">台中</text>
+                <circle cx="145" cy="205" r="5" fill="#94a3b8" id="pin-Changhua" />
+                <circle cx="130" cy="285" r="5" fill="#94a3b8" id="pin-Tainan" />
+                <circle cx="135" cy="330" r="5" fill="#94a3b8" id="pin-Kaohsiung" />
+                <circle cx="170" cy="450" r="5" fill="#94a3b8" id="pin-Kenting" />
+                <circle cx="230" cy="350" r="5" fill="#94a3b8" id="pin-Taitung" />
+                <circle cx="265" cy="220" r="5" fill="#94a3b8" id="pin-Hualien" />
+                <circle cx="270" cy="120" r="5" fill="#94a3b8" id="pin-Yilan" />
+                <circle cx="240" cy="65" r="5" fill="#94a3b8" id="pin-Taipei" />
+                <circle cx="265" cy="60" r="5" fill="#94a3b8" id="pin-Jiufen" />
+                <circle cx="165" cy="135" r="5" fill="#94a3b8" id="pin-Miaoli" />
+              </svg>
+
+              <div class="mt-4 text-center">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-950 text-teal-300 border border-teal-800" id="map-route-text">
+                  台中 ➔ 台南 (西部南下線)
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONTAINER 2: MINI GAME -->
+  <div id="section-game" class="hidden">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+      <!-- Game Card Wrapper -->
+      <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-48 h-48 bg-indigo-500/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl"></div>
+
+        <!-- Title and Rules -->
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block px-3 py-1 text-xs font-semibold text-indigo-400 bg-indigo-950/50 border border-indigo-800/50 rounded-full mb-3">環島知識大作戰</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">台灣環島景點配對大考驗</h2>
+          <p class="text-slate-400 text-xs sm:text-sm">
+            點擊卡片將 **【環島日/縣市】** 與正確的 **【代表景點 / 特色美食】** 成功配對在一起！全部配對成功即可獲得環島證書！
+          </p>
+        </div>
+
+        <!-- Game Stats Panel -->
+        <div class="grid grid-cols-3 gap-4 mb-8 bg-slate-950 p-4 rounded-2xl border border-slate-800 max-w-xl mx-auto text-center">
+          <div>
+            <div class="text-xs text-slate-400 uppercase tracking-widest font-medium mb-1 flex items-center justify-center gap-1">
+              <i data-lucide="timer" class="w-3.5 h-3.5 text-indigo-400"></i> 時間
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-white font-mono" id="game-timer">00:00</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 uppercase tracking-widest font-medium mb-1 flex items-center justify-center gap-1">
+              <i data-lucide="footprints" class="w-3.5 h-3.5 text-teal-400"></i> 翻牌次數
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-white font-mono" id="game-moves">0</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 uppercase tracking-widest font-medium mb-1 flex items-center justify-center gap-1">
+              <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i> 已配對
+            </div>
+            <div class="text-lg sm:text-xl font-bold text-white font-mono" id="game-score">0 / 6</div>
+          </div>
+        </div>
+
+        <!-- Game Progress Bar -->
+        <div class="max-w-xl mx-auto mb-8 bg-slate-800 h-2 rounded-full overflow-hidden border border-slate-700/50">
+          <div id="game-progress-bar" class="bg-gradient-to-r from-teal-400 to-indigo-500 h-full w-0 transition-all duration-300"></div>
+        </div>
+
+        <!-- Game Board Grid -->
+        <div id="game-board" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <!-- Cards will be generated dynamically here -->
+        </div>
+
+        <!-- Game Controls -->
+        <div class="mt-8 text-center">
+          <button onclick="resetGame()" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-teal-500 hover:from-indigo-600 hover:to-teal-600 text-slate-900 font-bold rounded-xl transition flex items-center justify-center mx-auto gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重新打亂洗牌
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONTAINER 3: AI VOICE CHAT -->
+  <div id="section-voice" class="hidden">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+      <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row gap-8">
+        
+        <!-- Left Sidebar: Settings -->
+        <div class="md:w-1/3 space-y-6 border-b md:border-b-0 md:border-r border-slate-800 pb-6 md:pb-0 md:pr-6">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="settings" class="text-rose-400"></i> 語音語系設定
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">自訂你的專屬環島 AI 聲音</p>
+          </div>
+
+          <!-- Voice Selector -->
+          <div class="space-y-2">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-widest">聲優角色</label>
+            <select id="voice-char-selector" class="w-full bg-slate-850 border border-slate-750 rounded-xl px-3 py-2.5 text-slate-200 text-sm focus:outline-none focus:border-rose-500">
+              <option value="Kore" selected>Kore 溫柔大姊姊 🌸</option>
+              <option value="Aoede">Aoede 知性女聲 📖</option>
+              <option value="Puck">Puck 陽光男大生 ⚡</option>
+              <option value="Zephyr">Zephyr 沉穩旅遊大師 🧭</option>
+            </select>
+          </div>
+
+          <!-- Instructions Card -->
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 text-xs text-slate-400 space-y-2.5">
+            <div class="font-bold text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-rose-400"></i>
+              語音助手使用秘訣
+            </div>
+            <p>🎙️ **用說的**：點選對話框旁的麥克風，即可用流暢的國語直接向導遊發問！</p>
+            <p>⌨️ **用打的**：不方便說話時，直接鍵入文字，AI 依然會用語音與文字一併回覆！</p>
+            <p>🔒 **安全守護**：本語音系統對話內容完全遵循安全守則，無任何不良、菸酒、暴力等敏感內容，適合所有年齡層安心互動。</p>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="space-y-2">
+            <span class="block text-xs font-semibold text-slate-400">你可以這樣問我：</span>
+            <div class="flex flex-col gap-2">
+              <button onclick="clickQuickPrompt('台南有什麼好玩好吃的推薦？')" class="text-left text-xs bg-slate-950 hover:bg-slate-800 text-slate-300 px-3 py-2 rounded-lg border border-slate-800/80 transition truncate">
+                ▸ 台南有什麼好玩好吃的推薦？
+              </button>
+              <button onclick="clickQuickPrompt('第一次環島，行前最需要注意什麼？')" class="text-left text-xs bg-slate-950 hover:bg-slate-800 text-slate-300 px-3 py-2 rounded-lg border border-slate-800/80 transition truncate">
+                ▸ 第一次環島，行前最需要注意什麼？
+              </button>
+              <button onclick="clickQuickPrompt('如果第5天遇到下雨，池上行程如何調整？')" class="text-left text-xs bg-slate-950 hover:bg-slate-800 text-slate-300 px-3 py-2 rounded-lg border border-slate-800/80 transition truncate">
+                ▸ 如果第5天遇到下雨，池上行程如何調整？
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content: Chat Interface -->
+        <div class="md:w-2/3 flex flex-col h-[500px] justify-between relative">
+          
+          <!-- Chat Header -->
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center space-x-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></div>
+              <div>
+                <h4 class="font-bold text-white text-sm" id="voice-guide-status">AI 環島語音導遊</h4>
+                <p class="text-[10px] text-slate-400">隨時為你提供貼心的台灣旅遊景點、美食播報</p>
+              </div>
+            </div>
+            <!-- Audio status indicator -->
+            <div id="audio-playing-indicator" class="hidden text-xs text-rose-400 items-center gap-1 bg-rose-950/40 border border-rose-900/50 px-2.5 py-1 rounded-full animate-pulse">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>語音播報中...</span>
+            </div>
+          </div>
+
+          <!-- Chat History -->
+          <div id="voice-chat-history" class="flex-grow overflow-y-auto py-4 space-y-4 pr-1 custom-scrollbar text-sm">
+            <!-- Initial Message -->
+            <div class="flex items-start gap-2.5">
+              <div class="bg-rose-950/50 border border-rose-900/50 p-2 rounded-xl text-rose-400 shrink-0">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+              </div>
+              <div class="bg-slate-850 p-3 rounded-2xl rounded-tl-none border border-slate-800 text-slate-200 max-w-[85%] leading-relaxed">
+                哈囉！我是你的 AI 專屬環島語音伴遊。不論你想了解各個停靠站的歷史名勝、夜市必吃小吃，或是行前的保養安檢，都可以直接打字或者使用麥克風對我說話喔！😊
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Indicator -->
+          <div id="voice-loading" class="hidden flex items-center gap-2 text-xs text-slate-400 pl-11 mb-2">
+            <div class="flex space-x-1">
+              <div class="w-1.5 h-1.5 bg-rose-400 rounded-full animate-bounce"></div>
+              <div class="w-1.5 h-1.5 bg-rose-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+              <div class="w-1.5 h-1.5 bg-rose-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+            </div>
+            <span>AI 導遊正在思考並準備好聲音...</span>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="border-t border-slate-800 pt-3">
+            <div class="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800 focus-within:border-rose-500 transition">
+              <!-- STT Record Button -->
+              <button id="mic-btn" onclick="toggleSpeechRecognition()" class="p-3 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-rose-400 rounded-xl transition duration-200 shrink-0 relative" title="用語音提問">
+                <i data-lucide="mic" class="w-5 h-5" id="mic-icon"></i>
+                <span id="mic-pulse" class="absolute inset-0 bg-rose-500/20 rounded-xl animate-ping hidden"></span>
+              </button>
+
+              <input type="text" id="voice-user-input" placeholder="請輸入訊息或點擊麥克風說話..." class="flex-grow bg-transparent border-none text-slate-100 placeholder-slate-500 text-sm focus:outline-none px-2" onkeydown="if(event.key === 'Enter') sendVoiceChatMessage()">
+
+              <!-- Send Button -->
+              <button onclick="sendVoiceChatMessage()" class="p-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl transition duration-200 shrink-0">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+    <div class="bg-slate-900 border border-teal-500/30 rounded-3xl p-6 sm:p-10 max-w-md w-full text-center relative overflow-hidden shadow-2xl">
+      <div class="absolute -top-12 -left-12 w-32 h-32 bg-teal-500/20 rounded-full blur-2xl"></div>
+      <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-indigo-500/20 rounded-full blur-2xl"></div>
+
+      <div class="mx-auto w-16 h-16 bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-2xl flex items-center justify-center text-slate-900 text-3xl font-bold mb-6 shadow-lg shadow-amber-500/30 animate-bounce">
+        🏆
+      </div>
+
+      <!-- Certificate Content -->
+      <div class="border-2 border-dashed border-teal-500/40 p-4 rounded-2xl bg-slate-950/80 mb-6">
+        <h4 class="text-xs tracking-widest text-teal-400 font-bold uppercase mb-1">TAIWAN ROUND-ISLAND</h4>
+        <h3 class="text-xl font-extrabold text-white mb-4">環島達人榮譽證書</h3>
+        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+          恭喜你以優異的記憶力與環島知識，完美將台灣各大縣市與名勝景點成功配對！
+        </p>
+        <div class="mt-4 grid grid-cols-2 gap-2 text-left bg-slate-900 p-3 rounded-xl border border-slate-800 text-xs font-mono text-slate-400">
+          <div>⏱️ 通關時間: <span id="modal-time" class="text-white font-bold">00:00</span></div>
+          <div>👣 翻牌步數: <span id="modal-moves" class="text-white font-bold">0</span></div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-3">
+        <button onclick="closeVictoryModal()" class="w-full py-3 bg-teal-500 hover:bg-teal-600 text-slate-900 font-extrabold rounded-xl transition text-sm">
+          太棒了！返回行程規劃
+        </button>
+        <button onclick="resetGame(); closeVictoryModal();" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl transition text-sm">
+          再挑戰一局
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Budget Calculator & Packing Checklist -->
+  <section class="bg-slate-950 border-y border-slate-800 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <!-- Budget Calculator -->
+        <div id="calculator" class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+          
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+            <i data-lucide="calculator" class="text-emerald-400"></i>
+            環島預算試算機
+          </h3>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">同行人數：<span id="people-val" class="text-emerald-400 font-bold">2</span> 人</label>
+              <input type="range" id="input-people" min="1" max="6" value="2" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-2">每晚住宿預算偏好：</label>
+              <select id="input-stay-tier" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500">
+                <option value="1500">經濟背包客 / 平價民宿 (約 $1,500/晚)</option>
+                <option value="3000" selected>精緻設計旅店 / 標準飯店 (約 $3,000/晚)</option>
+                <option value="5000">奢華海景飯店 / 溫泉溫泉度假村 (約 $5,000/晚)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">交通油錢/過路費估算：</label>
+                <input type="number" id="input-gas" value="3800" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1.5">每人每天餐飲預算：</label>
+                <input type="number" id="input-food-day" value="1000" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-1.5">其他體驗/門票門檻 (每人)：</label>
+              <input type="number" id="input-tickets" value="4000" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <!-- Total Results -->
+            <div class="mt-6 pt-6 border-t border-slate-800 grid grid-cols-2 gap-4">
+              <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                <div class="text-xs text-slate-400">預估總旅費支出</div>
+                <div class="text-xl sm:text-2xl font-black text-white mt-1" id="total-cost">$38,800</div>
+              </div>
+              <div class="bg-slate-950 p-4 rounded-xl border border-emerald-900/40 bg-gradient-to-br from-emerald-950/20 to-slate-950">
+                <div class="text-xs text-emerald-400">每人平均花費</div>
+                <div class="text-xl sm:text-2xl font-black text-emerald-400 mt-1" id="per-person-cost">$19,400</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 sm:p-8 relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl"></div>
+
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i data-lucide="check-square" class="text-teal-400"></i>
+              環島行李打包清單
+            </h3>
+            <span class="text-xs text-slate-400" id="checklist-progress">0% 已準備</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="checklist-container">
+            <!-- Checklist Items -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-teal-400 uppercase tracking-widest mb-1.5">🪪 必備證件與財物</h4>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>駕駛執照、行照與健保卡</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>信用卡、足額現金 (東部小吃多)</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>車用手機支架、車充線</span>
+              </label>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1.5">👗 穿著與個人防護</h4>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>舒適好走的健行鞋、涼拖鞋</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>抗UV太陽眼鏡、物理防曬帽</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>泳衣/泳帽 (溫泉、墾丁下海用)</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 sm:mt-4">
+              <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-1.5">🔋 電子與日常備品</h4>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>高容量行動電源、快充頭</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>個人常用常備藥 (暈車藥、止痛藥)</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>防蚊液、隨身小雨傘</span>
+              </label>
+            </div>
+
+            <div class="space-y-2 sm:mt-4">
+              <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1.5">🛠️ 車輛出發前安檢</h4>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>胎壓、胎紋深度確認</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>五油三水 (機油/水箱/煞車油等)</span>
+              </label>
+              <label class="flex items-center space-x-3 text-sm text-slate-300 cursor-pointer hover:text-white transition">
+                <input type="checkbox" class="checklist-item rounded bg-slate-800 border-slate-700 text-teal-500 focus:ring-teal-500 h-4.5 w-4.5">
+                <span>煞車片厚度及煞車力測試</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Resources & Support Links -->
+  <footer class="bg-slate-950 py-12 border-t border-slate-800 text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <h4 class="text-white font-semibold mb-3 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+            安心環島承諾
+          </h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            本行程因應近年東部強震後太魯閣路況重建期，特別微調為安全且視野遼闊的海岸公路（台11線）與高安全規格的台9線（蘇花改/南迴改），讓你能玩得盡興又百分之百安全。
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3 flex items-center gap-1.5">
+            <i data-lucide="link" class="w-4 h-4 text-cyan-400"></i>
+            即時路況/氣象查詢連結
+          </h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="https://1968.freeway.gov.tw/" target="_blank" class="hover:text-teal-400 transition underline">▸ 高速公路 1968 即時路況網</a></li>
+            <li><a href="https://thb.gov.tw/" target="_blank" class="hover:text-teal-400 transition underline">▸ 交通部公路局 (省道路況資訊)</a></li>
+            <li><a href="https://www.cwa.gov.tw/V8/C/" target="_blank" class="hover:text-teal-400 transition underline">▸ 中央氣象署官網 (掌握降雨特報)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3 flex items-center gap-1.5">
+            <i data-lucide="help-circle" class="w-4 h-4 text-teal-400"></i>
+            需要行程微調？
+          </h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            環島是自由而隨性的旅行。不論你是想追加美食行程，或是規劃特定主題環島（例如：極點燈塔環島、溫泉露營環島），這份架構皆可彈性更動！
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs">
+        <p>&copy; 2026 台灣環島 10天9夜深度之旅規劃手冊. 台中起迄特別版.</p>
+        <p class="mt-4 sm:mt-0 flex items-center gap-1 text-slate-500">
+          Made with <i data-lucide="heart" class="w-3 h-3 text-rose-500 fill-rose-500"></i> for Taiwanese Explorers.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Logics -->
+  <script>
+    // Global Gemini API key configuration (empty string as runtime environment injects it)
+    const apiKey = ""; 
+
+    // --- 10-day dataset (itineraryData) ---
+    const itineraryData = [
+      {
+        day: "Day 01",
+        title: "台中 ➡️ 彰化 ➡️ 台南",
+        distance: "約 150 km",
+        routeSummary: "台1線 / 國道一號",
+        mapText: "台中 ➔ 彰化 ➔ 台南 (暢遊古都人文)",
+        routePath: "M 155 180 L 145 205 L 130 285",
+        activePins: ["Taichung", "Changhua", "Tainan"],
+        schedule: [
+          { time: "上午", text: "台中熱血出發！首站抵達彰化市區。參觀極具鐵道歷史價值的 <b>彰化扇形車庫</b>，隨後去享用「阿三肉圓」或「老店爌肉飯」填飽肚子。" },
+          { time: "下午", text: "走省道或國道南下抵達台南。漫步在具有歐風宮殿氣息的 <b>奇美博物館</b> 戶外草地，再前往 <b>安平古堡 / 安平老街</b> 感受古城底蘊。" },
+          { time: "傍晚", text: "入住台南市區。晚餐直奔 <b>國華街美食聖地</b>，大口品嚐牛肉湯、小卷米粉。夜幕低垂時，散步到掛滿復古紅燈籠的 <b>神農街</b>，品味台南深夜美學。" }
+        ],
+        food: "阿三肉圓、文章牛肉湯、蜷尾家霜淇淋、阿明豬心冬粉",
+        stay: "台南中西區、神農街周邊設計旅店或特色老屋民宿"
+      },
+      {
+        day: "Day 02",
+        title: "台南 ➡️ 高雄",
+        distance: "約 60 km",
+        routeSummary: "台17線 / 省道",
+        mapText: "台南 ➔ 高雄 (感受海港藝術風潮)",
+        routePath: "M 130 285 L 135 330",
+        activePins: ["Tainan", "Kaohsiung"],
+        schedule: [
+          { time: "上午", text: "在台南享用豐盛的虱目魚粥早餐。隨後前往高雄，直奔 <b>駁二藝術特區</b>。搭乘高雄輕軌環繞港灣，漫步於蓬萊、大義倉庫群，感受滿滿文創氣息。" },
+          { time: "下午", text: "下午 3 點特別到 <b>大港橋</b> 旁，觀看精彩的水平旋轉開合秀。隨後搭乘渡輪前往 <b>旗津</b>，租借電動自行車前往 <b>旗後砲台與白色燈塔</b>。" },
+          { time: "傍晚", text: "在旗後砲台俯瞰西子灣落日餘暉，金黃色陽光灑在台灣海峽上極其浪漫。晚上去 <b>瑞豐夜市</b> 或是到鹽埕區老店享用鴨肉珍、牛肉麵。" }
+        ],
+        food: "鴨肉珍、老江紅茶牛奶、天使雞排、高雄婆婆冰",
+        stay: "高雄鹽埕區（近駁二、輕軌站）或美麗島捷運站周邊飯店"
+      },
+      {
+        day: "Day 03",
+        title: "高雄 ➡️ 墾丁",
+        distance: "約 110 km",
+        routeSummary: "台26線 / 屏鵝公路",
+        mapText: "高雄 ➔ 恆春 ➔ 墾丁 (熱帶椰風與極南之境)",
+        routePath: "M 135 330 L 170 450",
+        activePins: ["Kaohsiung", "Kenting"],
+        schedule: [
+          { time: "上午", text: "沿著蔚藍的屏鵝公路一路向南前進！當車窗外吹來帶有鹹味的海風時，你就知道國境之南到了。中午在 <b>恆春古城</b> 內尋找文青餐館，漫步老街。" },
+          { time: "下午", text: "前往 <b>萬里桐</b> 的清澈海域踏浪或體驗浮潛，接著驅車參觀巨型的 <b>船帆石</b>，並一路挺進全台最南端的 <b>鵝鑾鼻燈塔</b> 拍照留念。" },
+          { time: "傍晚", text: "前往曾被選為世界十大的 <b>關山日落</b> 觀景台。晚上入住墾丁，享受充滿南洋度假風情的 <b>墾丁大街夜市</b>，買杯調酒漫步在沙灘上。" }
+        ],
+        food: "恆春綠豆蒜、波波廚房義式料理、後壁湖超澎湃平價生魚片",
+        stay: "墾丁南灣無敵海景民宿、恆春鎮內極簡文青旅店"
+      },
+      {
+        day: "Day 04",
+        title: "墾丁 ➡️ 台東市",
+        distance: "約 140 km",
+        routeSummary: "旭海 / 台9線南迴公路",
+        mapText: "墾丁 ➔ 南迴公路 ➔ 台東 (擁抱太平洋的風)",
+        routePath: "M 170 450 L 230 350",
+        activePins: ["Kenting", "Taitung"],
+        schedule: [
+          { time: "上午", text: "從墾丁出發經由滿州，接上風景優美的 <b>旭海公路</b>。再由新改建通車的 <b>台9線南迴公路</b> 穿越中央山脈，這條路高架平緩、景色壯麗。" },
+          { time: "下午", text: "抵達台東境內，首先在 <b>多良車站</b> 停靠，俯瞰紅色欄杆鐵軌與多層次太平洋藍融為一體的經典畫面。接著去 <b>太麻里櫻木花道平交道</b> 踩點。" },
+          { time: "傍晚", text: "進駐台東市區。晚上前往充滿文藝氣息的 <b>鐵花村音樂聚落</b>，漫步在手作熱氣球燈海下，聽著原住民歌手隨性吉他彈唱，享受極度放鬆的東部之夜。" }
+        ],
+        food: "林家臭豆腐、阿鋐炸雞、黃記手作蔥油餅、卑南豬血湯",
+        stay: "台東市區設計商旅、鐵花村周邊質感特色民宿"
+      },
+      {
+        day: "Day 05",
+        title: "台東市 ➡️ 花東縱谷 ➡️ 瑞穗/光復",
+        distance: "約 120 km",
+        routeSummary: "台9線縱谷公路",
+        mapText: "台東 ➔ 池上 ➔ 瑞穗 (縱谷稻香與黃金溫泉)",
+        routePath: "M 230 350 L 265 220",
+        activePins: ["Taitung", "Hualien"],
+        schedule: [
+          { time: "上午", text: "迎著朝陽，行經台9線進入群山包夾的綠意平原。第一站登上 <b>鹿野高台</b>，俯瞰壯麗的卑南溪谷與棋盤格茶園。" },
+          { time: "中午", text: "抵達稻米之鄉池上。在 <b>伯朗大道</b> 與 <b>天堂路</b> 租借單車，奔馳在完全沒有電線桿阻擋的金黃稻海（依季節變化）中，午餐吃著名的池上木盒鐵路便當。" },
+          { time: "下午", text: "下午抵達瑞穗，去 <b>瑞穗牧場</b> 喝濃郁鮮奶、吃現蒸饅頭，並享受瑞穗特有、富含鐵質被譽為「黃金之湯」的溫泉風呂。" }
+        ],
+        food: "池上大池豆皮店、池上鐵路便當、瑞穗鮮乳與鮮奶酪",
+        stay: "瑞穗溫泉飯店、光復糖廠日式木屋或縱谷慢活特色民宿"
+      },
+      {
+        day: "Day 06",
+        title: "瑞穗/光復 ➡️ 花蓮市區",
+        distance: "約 70 km",
+        routeSummary: "台9線 / 台11線",
+        mapText: "瑞穗 ➔ 光復 ➔ 花蓮市區 (太平洋蔚藍海岸線)",
+        routePath: "M 265 220 L 265 220",
+        activePins: ["Hualien"],
+        schedule: [
+          { time: "上午", text: "自縱谷北上，第一站造訪風景如畫的 <b>鯉魚潭</b>，可以選擇在湖畔散步或租個天鵝船環湖。接著前往著名的 <b>光復糖廠</b> 品嚐經典古早味冰棒。" },
+          { time: "下午", text: "前往網美最愛的 IG 爆紅景點 —— 吉安 <b>貨櫃星巴克（洄瀾門市）</b>。隨後前往 <b>七星潭海岸風景區</b>，坐在圓潤的礫石灘上，吹海風聽太平洋唱歌。" },
+          { time: "傍晚", text: "*(注意：太魯閣震後修復中，本行程不進入敏感深山山區)*。晚上入住花蓮市區，晚餐到 <b>東大門夜市</b> 享用原住民竹筒飯、石板烤肉與法式官財板。" }
+        ],
+        food: "炸彈蔥油餅、廟口紅茶、液香扁食、公正街包子、東大門烤肉",
+        stay: "花蓮市區設計海景民宿、花蓮文創園區周邊飯店"
+      },
+      {
+        day: "Day 07",
+        title: "花蓮 ➡️ 宜蘭礁溪",
+        distance: "約 120 km",
+        routeSummary: "蘇花改公路",
+        mapText: "花蓮 ➔ 蘇花改 ➔ 宜蘭礁溪 (跨越險峻斷崖，溫泉洗禮)",
+        routePath: "M 265 220 L 270 120",
+        activePins: ["Hualien", "Yilan"],
+        schedule: [
+          { time: "上午", text: "正式向宜蘭出發！行經路況平穩、安全的 <b>蘇花改公路</b>。途中可停靠 <b>和平台泥 DAKA 園區</b>，喝杯咖啡歇歇腳，欣賞結合生態的工業美學。" },
+          { time: "下午", text: "抵達宜蘭，首站前往 <b>南方澳觀景台</b>，極目遠眺南方澳漁港、筆架山與內埤沙灘海灣。隨後造訪充滿童趣的宜蘭市區 <b>幾米廣場</b>。" },
+          { time: "傍晚", text: "直達著名的溫泉鄉 <b>礁溪</b>。入住溫泉飯店，洗去連日來的長途開車疲勞。晚餐推薦前往 <b>羅東夜市</b> 橫掃著名的三星蔥肉捲、照燒卜肉與羊肉湯。" }
+        ],
+        food: "正常鮮肉小籠包、柯氏蔥油餅、阿娘給的蒜味肉羹、羅東三星蔥餅",
+        stay: "礁溪市區頂級溫泉飯店、優雅日式湯屋會館"
+      },
+      {
+        day: "Day 08",
+        title: "宜蘭 ➡️ 東北角 ➡️ 九份 ➡️ 台北市",
+        distance: "約 110 km",
+        routeSummary: "台2線濱海公路 / 國道",
+        mapText: "宜蘭 ➔ 東北角 ➔ 九份 ➔ 台北 (驚豔奇岩與黃金山城)",
+        routePath: "M 270 120 L 265 60 L 240 65",
+        activePins: ["Yilan", "Jiufen", "Taipei"],
+        schedule: [
+          { time: "上午", text: "從宜蘭出發，沿著台2線東北角海岸公路北上。沿途一側是壯麗山壁、一側是波濤汹湧的太平洋。中途停靠驚艷的 <b>陰陽海</b> 與 <b>十三層遺址</b>。" },
+          { time: "下午", text: "驅車沿蜿蜒山路直抵 <b>九份老街</b>。踏在日治復古的石階路上，找間視野極佳的茶樓坐下，欣賞依山傍海的唯美山城景色，並來碗阿柑姨芋圓。" },
+          { time: "傍晚", text: "傍晚抵達台北。推薦去挑戰一趟 <b>象山親山步道</b> (約 15-20 分鐘)，這裡能拍攝到全台灣最經典的 101 大樓百萬城市日落與夜景。晚餐逛 <b>饒河街夜市</b>。" }
+        ],
+        food: "九份阿柑姨芋圓、金面山胡椒餅、饒河街陳董藥燉排骨、世祖胡椒餅",
+        stay: "台北信義區、大安區或交通極度便利的捷運站旁精品商旅"
+      },
+      {
+        day: "Day 09",
+        title: "台北 ➡️ 浪漫台三線 ➡️ 苗栗",
+        distance: "約 120 km",
+        routeSummary: "浪漫台3線山線",
+        mapText: "台北 ➔ 新竹 ➔ 苗栗三義 (浪漫台三線，走訪慢活客庄)",
+        routePath: "M 240 65 L 165 135",
+        activePins: ["Taipei", "Miaoli"],
+        schedule: [
+          { time: "上午", text: "體驗台北的老靈魂。上午漫步在 <b>大稻埕 / 迪化街</b>，欣賞歷史巴洛克建築，逛逛充滿新意的新創小店。可以到霞海城隍廟祈求好姻緣與平安。" },
+          { time: "下午", text: "離開台北沿著唯美的 <b>台3線（浪漫台三線）</b> 南下，遠離國道塵囂。途經新竹峨眉湖欣賞湖光山色，或到苗栗 <b>南莊老街</b> 漫步，感受客家小鎮風情。" },
+          { time: "傍晚", text: "抵達苗栗. 入住三義鄉或苗栗市區，這裡群山環繞、霧氣迷濛，空氣十分清新。晚餐大啖道地美味的梅干扣肉、客家小炒等傳統客家大餐。" }
+        ],
+        food: "迪化街古早杏仁露、南莊桂花蜜湯圓、禋條、客家梅干扣肉、薑絲大腸",
+        stay: "苗栗三義林間森林民宿、客家特色莊園 or 泰安溫泉區會館"
+      },
+      {
+        day: "Day 10",
+        title: "苗栗 ➡️ 勝興車站/斷橋 ➡️ 台中",
+        distance: "約 50 km",
+        routeSummary: "台13線 / 國道一號",
+        mapText: "苗栗 ➔ 后里 ➔ 台中 (山線鐵道懷舊，溫慢歸途)",
+        routePath: "M 165 135 L 155 180",
+        activePins: ["Miaoli", "Taichung"],
+        schedule: [
+          { time: "上午", text: "出發前往三義最著名的鐵道地標 <b>勝興車站</b> 與 <b>龍騰斷橋</b>。推薦預先上網訂票，體驗超人氣的 <b>舊山線鐵道自行車 (Rail Bike)</b>，在高空欣賞斷橋絕景。" },
+          { time: "中午", text: "中午在三義車站旁的老字號「賴新魁麵館」或「金榜麵館」，點一碗份量十足、滿滿油蔥香氣的客家大骨肉湯麵。" },
+          { time: "下午", text: "回程途中可停靠后里 <b>后豐鐵馬道</b> 騎車，或是前往 <b>泰安鐵道文化園區</b>。傍晚帶著無價的環島足跡與回憶，驅車回到起點台中，完成環島壯舉！" }
+        ],
+        food: "三義賴新魁麵館、金榜麵館、后里傳統糕餅",
+        stay: "溫暖的家 (台中)"
+      }
+    ];
+
+    // Exponential Backoff helper for robust API fetching (up to 5 retries)
+    async function fetchWithRetry(url, options, maxRetries = 5) {
+      let delay = 1000;
+      for (let i = 0; i < maxRetries; i++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) return response;
+          // Retrying only on rate limits (429) or server errors (5xx)
+          if (response.status === 429 || response.status >= 500) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+            continue;
+          }
+          return response; // Return other status codes (e.g., 400, 401, 403) to handle immediately
+        } catch (error) {
+          if (i === maxRetries - 1) throw error;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+      throw new Error("超過最大 API 重試次數");
+    }
+
+    // PCM16 byte array to WAV file converter for Gemini audio playback in browser
+    function pcmToWav(pcmBytes, sampleRate) {
+      const buffer = new ArrayBuffer(44 + pcmBytes.length);
+      const view = new DataView(buffer);
+      
+      const writeString = (view, offset, string) => {
+        for (let i = 0; i < string.length; i++) {
+          view.setUint8(offset + i, string.charCodeAt(i));
+        }
+      };
+
+      /* RIFF identifier */
+      writeString(view, 0, 'RIFF');
+      /* File length */
+      view.setUint32(4, 36 + pcmBytes.length, true);
+      /* RIFF type */
+      writeString(view, 8, 'WAVE');
+      /* Format chunk identifier */
+      writeString(view, 12, 'fmt ');
+      /* Format chunk length */
+      view.setUint32(16, 16, true);
+      /* Sample format (1 = raw PCM) */
+      view.setUint16(20, 1, true);
+      /* Channel count (1 = mono) */
+      view.setUint16(22, 1, true);
+      /* Sample rate */
+      view.setUint32(24, sampleRate, true);
+      /* Byte rate (sample rate * block align) */
+      view.setUint32(28, sampleRate * 2, true);
+      /* Block align (channels * bytes per sample) */
+      view.setUint16(32, 2, true);
+      /* Bits per sample */
+      view.setUint16(34, 16, true);
+      /* Data chunk identifier */
+      writeString(view, 36, 'data');
+      /* Data chunk length */
+      view.setUint32(40, pcmBytes.length, true);
+      
+      // Copy raw PCM data
+      for (let i = 0; i < pcmBytes.length; i++) {
+        view.setUint8(44 + i, pcmBytes[i]);
+      }
+      
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    // Helper to decode Base64 string to Uint8Array
+    function base64ToUint8Array(base64) {
+      const binaryString = atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    // --- Audio Player State ---
+    let globalAudio = null;
+
+    function stopGlobalAudio() {
+      if (globalAudio) {
+        globalAudio.pause();
+        globalAudio = null;
+      }
+      document.getElementById('audio-playing-indicator').classList.add('hidden');
+      document.getElementById('audio-playing-indicator').classList.remove('flex');
+    }
+
+    // TTS implementation via Gemini 2.5 TTS Preview model
+    async function speakText(text) {
+      stopGlobalAudio();
+      const selectedVoice = document.getElementById('voice-char-selector').value || "Kore";
+      const statusIndicator = document.getElementById('audio-playing-indicator');
+      
+      statusIndicator.classList.remove('hidden');
+      statusIndicator.classList.add('flex');
+
+      try {
+        const payload = {
+          contents: [{
+            parts: [{ text: text }]
+          }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: {
+                  voiceName: selectedVoice
+                }
+              }
+            }
+          },
+          model: "gemini-2.5-flash-preview-tts"
+        };
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+        const response = await fetchWithRetry(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const inlineData = result.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        
+        if (!inlineData || !inlineData.data) {
+          throw new Error("無效的語音數據");
+        }
+
+        const mimeType = inlineData.mimeType || "audio/L16;rate=24000";
+        let sampleRate = 24000;
+        if (mimeType.includes("rate=")) {
+          const match = mimeType.match(/rate=(\d+)/);
+          if (match) sampleRate = parseInt(match[1], 10);
+        }
+
+        const rawPCM = base64ToUint8Array(inlineData.data);
+        const wavBlob = pcmToWav(rawPCM, sampleRate);
+        const wavUrl = URL.createObjectURL(wavBlob);
+
+        globalAudio = new Audio(wavUrl);
+        globalAudio.onended = () => {
+          stopGlobalAudio();
+        };
+        globalAudio.play();
+
+      } catch (err) {
+        console.error("語音播放失敗：", err);
+        stopGlobalAudio();
+      }
+    }
+
+    // Speaks the summary and schedule of the selected day
+    async function speakCurrentDay() {
+      const data = itineraryData[currentDayIndex];
+      const btnText = document.getElementById('tts-btn-text');
+      const ttsIcon = document.getElementById('tts-icon');
+
+      if (globalAudio && !globalAudio.paused) {
+        stopGlobalAudio();
+        btnText.textContent = "聽取行程導覽";
+        if (ttsIcon) ttsIcon.setAttribute('data-lucide', 'volume-2');
+        lucide.createIcons();
+        return;
+      }
+
+      btnText.textContent = "語音生成中...";
+      if (ttsIcon) ttsIcon.setAttribute('data-lucide', 'loader');
+      lucide.createIcons();
+
+      // Formulate friendly speech text
+      const scheduleSpeech = data.schedule.map(s => `${s.time}，${s.text.replace(/<\/?[^>]+(>|$)/g, "")}`).join("。");
+      const textToSpeak = `以下是環島的第 ${data.day} 天行程：${data.title}。當天預估里程為 ${data.distance}，路段為 ${data.routeSummary}。詳細推薦行程如下：${scheduleSpeech}。今天的美食推薦有 ${data.food}。住宿地點推薦在 ${data.stay} 附近喔！祝您今天旅途愉快！`;
+
+      await speakText(textToSpeak);
+      
+      btnText.textContent = "停止播放導覽";
+      if (ttsIcon) ttsIcon.setAttribute('data-lucide', 'square');
+      lucide.createIcons();
+    }
+
+    // --- Web Speech API (STT Speech Recognition) ---
+    let recognition = null;
+    let isRecognizing = false;
+
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        console.warn("此瀏覽器不支持 Web Speech API（語音辨識功能已停用）");
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = "zh-TW";
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isRecognizing = true;
+        document.getElementById('mic-icon').setAttribute('data-lucide', 'mic-off');
+        document.getElementById('mic-pulse').classList.remove('hidden');
+        document.getElementById('voice-user-input').placeholder = "正在聽你說話中...";
+        lucide.createIcons();
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('voice-user-input').value = transcript;
+      };
+
+      recognition.onerror = (event) => {
+        console.error("語音識別錯誤：", event.error);
+        stopRecognition();
+      };
+
+      recognition.onend = () => {
+        stopRecognition();
+      };
+    }
+
+    function stopRecognition() {
+      isRecognizing = false;
+      if (recognition) recognition.stop();
+      document.getElementById('mic-icon').setAttribute('data-lucide', 'mic');
+      document.getElementById('mic-pulse').classList.add('hidden');
+      document.getElementById('voice-user-input').placeholder = "請輸入訊息或點擊麥克風說話...";
+      lucide.createIcons();
+    }
+
+    function toggleSpeechRecognition() {
+      if (!recognition) {
+        initSpeechRecognition();
+      }
+      if (!recognition) {
+        appendChatMessage("system", "此瀏覽器不支援語音辨識輸入，請使用鍵盤輸入文字。");
+        return;
+      }
+
+      if (isRecognizing) {
+        stopRecognition();
+      } else {
+        stopGlobalAudio(); // Stop any reading audio
+        recognition.start();
+      }
+    }
+
+    // AI Chat Interaction using Gemini text model
+    async function sendVoiceChatMessage() {
+      const inputEl = document.getElementById('voice-user-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      inputEl.value = "";
+      stopRecognition();
+      appendChatMessage("user", text);
+
+      const loadingEl = document.getElementById('voice-loading');
+      loadingEl.classList.remove('hidden');
+
+      try {
+        const payload = {
+          contents: [{
+            parts: [{ text: text }]
+          }],
+          systemInstruction: {
+            parts: [{ text: "你是一位熱情且專業的台灣環島旅行導遊。你將為使用者解答關於這份10天9夜逆時針環島行程的所有問題。你目前正在和一位未成年或青少年旅客對話，請提供安全、健康、熱情且富有教育意義的建議，絕對不能提及任何菸酒、博弈、毒品、色情或暴力等不合適的話題。請以繁體中文回答，語氣要親切活潑，內容盡量控制在150個字以內，方便語音播報。" }]
+          }
+        };
+
+        const url = `https://generGenerativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const finalUrl = url.replace("generGenerativelanguage", "generativelanguage"); // Correct spelling guardrail
+        
+        const response = await fetchWithRetry(finalUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const answerText = result.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，我剛剛分神了。能請你再說一次嗎？";
+
+        loadingEl.classList.add('hidden');
+        appendChatMessage("bot", answerText);
+
+        // Auto read the AI response aloud (WAV audio streaming from Gemini)
+        await speakText(answerText.replace(/[\*\#\`]/g, ""));
+
+      } catch (err) {
+        console.error("AI 語音服務連線異常：", err);
+        loadingEl.classList.add('hidden');
+        appendChatMessage("system", "語音伺服器連線繁忙或發生錯誤，請稍後重試。");
+      }
+    }
+
+    function appendChatMessage(sender, text) {
+      const history = document.getElementById('voice-chat-history');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = "flex items-start gap-2.5";
+
+      if (sender === 'user') {
+        msgDiv.innerHTML = `
+          <div class="ml-auto flex items-start gap-2.5 flex-row-reverse">
+            <div class="bg-indigo-600 p-2 rounded-xl text-white shrink-0">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <div class="bg-indigo-950/40 p-3 rounded-2xl rounded-tr-none border border-indigo-900/40 text-slate-200 max-w-[85%] leading-relaxed">
+              ${text}
+            </div>
+          </div>
+        `;
+      } else if (sender === 'bot') {
+        msgDiv.innerHTML = `
+          <div class="bg-rose-950/50 border border-rose-900/50 p-2 rounded-xl text-rose-400 shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-slate-850 p-3 rounded-2xl rounded-tl-none border border-slate-800 text-slate-200 max-w-[85%] leading-relaxed">
+            ${text}
+          </div>
+        `;
+      } else {
+        msgDiv.innerHTML = `
+          <div class="mx-auto bg-slate-950/60 text-slate-400 text-xs px-4 py-2 rounded-xl border border-slate-850">
+            ⚠️ ${text}
+          </div>
+        `;
+      }
+
+      history.appendChild(msgDiv);
+      lucide.createIcons();
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function clickQuickPrompt(text) {
+      document.getElementById('voice-user-input').value = text;
+      sendVoiceChatMessage();
+    }
+
+    // --- Tab Switching Logic ---
+    function switchTab(tab) {
+      stopGlobalAudio(); // Stop speech immediately on switching tabs
+      
+      const sectionPlanner = document.getElementById('section-planner');
+      const sectionGame = document.getElementById('section-game');
+      const sectionVoice = document.getElementById('section-voice');
+      const btnPlanner = document.getElementById('tab-btn-planner');
+      const btnGame = document.getElementById('tab-btn-game');
+      const btnVoice = document.getElementById('tab-btn-voice');
+
+      if (tab === 'planner') {
+        sectionPlanner.classList.remove('hidden');
+        sectionPlanner.classList.add('block');
+        sectionGame.classList.add('hidden');
+        sectionVoice.classList.add('hidden');
+
+        btnPlanner.className = "py-4 px-2 border-b-2 border-teal-500 text-teal-400 font-bold text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnGame.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnVoice.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+      } else if (tab === 'game') {
+        sectionPlanner.classList.add('hidden');
+        sectionGame.classList.remove('hidden');
+        sectionGame.classList.add('block');
+        sectionVoice.classList.add('hidden');
+
+        btnPlanner.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnGame.className = "py-4 px-2 border-b-2 border-indigo-500 text-indigo-400 font-bold text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnVoice.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        
+        if (!gameStarted) {
+          resetGame();
+        }
+      } else if (tab === 'voice') {
+        sectionPlanner.classList.add('hidden');
+        sectionGame.classList.add('hidden');
+        sectionVoice.classList.remove('hidden');
+        sectionVoice.classList.add('block');
+
+        btnPlanner.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnGame.className = "py-4 px-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200 font-medium text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+        btnVoice.className = "py-4 px-2 border-b-2 border-rose-500 text-rose-400 font-bold text-sm sm:text-base flex items-center gap-2 transition-all whitespace-nowrap";
+      }
+    }
+
+    // --- Matching Game Logic ---
+    // Pair definitions (matches City with iconic landmark/food)
+    const gamePairsDataset = [
+      { id: 1, name: "台南府城 🏮", matchId: "A", matchName: "牛肉湯與古蹟 🐂" },
+      { id: 2, name: "高雄港都 ⚓", matchId: "B", matchName: "駁二與大港橋 🎨" },
+      { id: 3, name: "國境之南 ☀️", matchId: "C", matchName: "鵝鑾鼻燈塔 🌅" },
+      { id: 4, name: "太平洋風 🌊", matchId: "D", matchName: "多良最美車站 🚂" },
+      { id: 5, name: "池上縱谷 🌾", matchId: "E", matchName: "金黃伯朗大道 🚴" },
+      { id: 6, name: "花蓮後山 ⛰️", matchId: "F", matchName: "七星潭礫石灘 💎" },
+      { id: 7, name: "礁溪勝地 ♨️", matchId: "G", matchName: "礁溪黃金溫泉 🧴" },
+      { id: 8, name: "東北海岸 🪵", matchId: "H", matchName: "陰陽海與十三層 🏭" },
+      { id: 9, name: "九份山城 🏮", matchId: "I", matchName: "悲情城市芋圓 🍧" },
+      { id: 10, name: "苗栗客庄 🌉", matchId: "J", matchName: "舊山線鐵道斷橋 🛤️" }
+    ];
+
+    let gameCards = [];
+    let flippedCards = [];
+    let matchedPairsCount = 0;
+    let gameMoves = 0;
+    let gameTimerInterval = null;
+    let gameSeconds = 0;
+    let gameStarted = false;
+
+    function resetGame() {
+      clearInterval(gameTimerInterval);
+      gameSeconds = 0;
+      gameMoves = 0;
+      matchedPairsCount = 0;
+      flippedCards = [];
+      gameStarted = true;
+
+      document.getElementById('game-timer').textContent = "00:00";
+      document.getElementById('game-moves').textContent = "0";
+      document.getElementById('game-score').textContent = "0 / 6";
+      document.getElementById('game-progress-bar').style.width = "0%";
+
+      // Select 6 random pairs from dataset to keep it challenging
+      const shuffledPairs = [...gamePairsDataset].sort(() => 0.5 - Math.random()).slice(0, 6);
+      
+      // Flatten into cards list
+      const cardsList = [];
+      shuffledPairs.forEach(pair => {
+        cardsList.push({
+          uid: `${pair.id}-city`,
+          pairId: pair.id,
+          text: pair.name,
+          type: "city"
+        });
+        cardsList.push({
+          uid: `${pair.id}-landmark`,
+          pairId: pair.id,
+          text: pair.matchName,
+          type: "landmark"
+        });
+      });
+
+      // Shuffle final 12 cards
+      gameCards = cardsList.sort(() => 0.5 - Math.random());
+
+      // Render cards to UI
+      const board = document.getElementById('game-board');
+      board.innerHTML = '';
+
+      gameCards.forEach(card => {
+        const cardContainer = document.createElement('div');
+        cardContainer.className = "perspective h-32 w-full cursor-pointer select-none";
+        cardContainer.id = `card-${card.uid}`;
+        cardContainer.setAttribute('onclick', `handleCardClick('${card.uid}')`);
+
+        cardContainer.innerHTML = `
+          <div class="card-inner preserve-3d w-full h-full relative transition-transform duration-500 rounded-2xl shadow-md border border-slate-800">
+            <!-- Front of Card (Hidden by default, face down) -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950 rounded-2xl flex flex-col items-center justify-center p-3 text-center border border-slate-700/50 hover:border-indigo-500/50 transition backface-hidden">
+              <span class="text-3xl mb-1 text-indigo-400">❓</span>
+              <span class="text-xs font-bold tracking-wider text-slate-500 uppercase font-mono">TAIWAN</span>
+            </div>
+            <!-- Back of Card (Face Up, revealing data) -->
+            <div class="absolute inset-0 bg-slate-800 rounded-2xl flex items-center justify-center p-3 text-center rotate-y-180 backface-hidden border-2 border-indigo-500/30">
+              <span class="text-xs sm:text-sm font-bold text-white leading-snug">${card.text}</span>
+            </div>
+          </div>
+        `;
+
+        board.appendChild(cardContainer);
+      });
+
+      // Start timer
+      gameTimerInterval = setInterval(() => {
+        gameSeconds++;
+        const mins = String(Math.floor(gameSeconds / 60)).padStart(2, '0');
+        const secs = String(gameSeconds % 60).padStart(2, '0');
+        document.getElementById('game-timer').textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function handleCardClick(uid) {
+      const card = gameCards.find(c => c.uid === uid);
+      const cardEl = document.getElementById(`card-${uid}`);
+      if (!card || flippedCards.includes(card) || card.isMatched) return;
+
+      if (flippedCards.length >= 2) return;
+
+      const inner = cardEl.querySelector('.card-inner');
+      inner.classList.add('rotate-y-180');
+
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        gameMoves++;
+        document.getElementById('game-moves').textContent = gameMoves;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+
+      if (card1.pairId === card2.pairId && card1.type !== card2.type) {
+        card1.isMatched = true;
+        card2.isMatched = true;
+
+        const el1 = document.getElementById(`card-${card1.uid}`);
+        const el2 = document.getElementById(`card-${card2.uid}`);
+
+        setTimeout(() => {
+          el1.querySelector('.card-inner').classList.add('border-emerald-500', 'shadow-emerald-500/10');
+          el2.querySelector('.card-inner').classList.add('border-emerald-500', 'shadow-emerald-500/10');
+          el1.removeAttribute('onclick');
+          el2.removeAttribute('onclick');
+        }, 300);
+
+        matchedPairsCount++;
+        document.getElementById('game-score').textContent = `${matchedPairsCount} / 6`;
+        document.getElementById('game-progress-bar').style.width = `${(matchedPairsCount / 6) * 100}%`;
+
+        flippedCards = [];
+
+        if (matchedPairsCount === 6) {
+          clearInterval(gameTimerInterval);
+          setTimeout(() => {
+            showVictoryModal();
+          }, 800);
+        }
+      } else {
+        setTimeout(() => {
+          const el1 = document.getElementById(`card-${card1.uid}`);
+          const el2 = document.getElementById(`card-${card2.uid}`);
+
+          if (el1) el1.querySelector('.card-inner').classList.remove('rotate-y-180');
+          if (el2) el2.querySelector('.card-inner').classList.remove('rotate-y-180');
+
+          flippedCards = [];
+        }, 1200);
+      }
+    }
+
+    function showVictoryModal() {
+      const mins = String(Math.floor(gameSeconds / 60)).padStart(2, '0');
+      const secs = String(gameSeconds % 60).padStart(2, '0');
+      document.getElementById('modal-time').textContent = `${mins}:${secs}`;
+      document.getElementById('modal-moves').textContent = gameMoves;
+
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    function closeVictoryModal() {
+      document.getElementById('victory-modal').classList.add('hidden');
+    }
+
+
+    // --- Global state ---
+    let currentDayIndex = 0;
+
+    // DOM Elements
+    const dayButtonsContainer = document.getElementById('day-buttons-container');
+    const detailDayLabel = document.getElementById('detail-day-label');
+    const detailTitle = document.getElementById('detail-title');
+    const detailDistance = document.getElementById('detail-distance');
+    const detailRouteSummary = document.getElementById('detail-route-summary');
+    const detailSchedule = document.getElementById('detail-schedule');
+    const detailFood = document.getElementById('detail-food');
+    const detailStay = document.getElementById('detail-stay');
+    const mapRouteText = document.getElementById('map-route-text');
+    const routeHighlightPath = document.getElementById('route-highlight-path');
+
+    // Init Lucide icons safely
+    lucide.createIcons();
+
+    // Generate Day Buttons
+    function initButtons() {
+      dayButtonsContainer.innerHTML = '';
+      itineraryData.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-4 py-3 rounded-xl border transition-all duration-300 flex items-center justify-between group ${
+          index === currentDayIndex 
+            ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 border-teal-400 font-bold shadow-lg shadow-teal-500/20' 
+            : 'bg-slate-900/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-800/50'
+        }`;
+        
+        btn.innerHTML = `
+          <div class="flex items-center space-x-3 overflow-hidden">
+            <span class="text-xs font-mono font-bold tracking-wider px-2 py-1 rounded ${
+              index === currentDayIndex ? 'bg-slate-900/20 text-slate-900' : 'bg-slate-800 text-teal-400 group-hover:text-teal-300'
+            }">${item.day}</span>
+            <span class="text-xs sm:text-sm truncate font-medium">${item.title.split('➡️')[1] || item.title}</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 opacity-50 shrink-0 ${index === currentDayIndex ? 'text-slate-900' : 'text-slate-400'}"></i>
+        `;
+        
+        btn.addEventListener('click', () => {
+          selectDay(index);
+        });
+        dayButtonsContainer.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    // Select Day Logic
+    function selectDay(index) {
+      currentDayIndex = index;
+      const data = itineraryData[index];
+
+      // Reset Daily TTS Button text on day change
+      const btnText = document.getElementById('tts-btn-text');
+      const ttsIcon = document.getElementById('tts-icon');
+      if (btnText) btnText.textContent = "聽取行程導覽";
+      if (ttsIcon) ttsIcon.setAttribute('data-lucide', 'volume-2');
+
+      // Update Active Button styling safely
+      Array.from(dayButtonsContainer.children).forEach((btnNode, btnIdx) => {
+        const isSelected = btnIdx === index;
+        const spanNum = btnNode.querySelector('span');
+        const icon = btnNode.querySelector('i, svg');
+        
+        if (isSelected) {
+          btnNode.className = "w-full text-left px-4 py-3 rounded-xl border transition-all duration-300 flex items-center justify-between group bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-900 border-teal-400 font-bold shadow-lg shadow-teal-500/20";
+          if (spanNum) spanNum.className = "text-xs font-mono font-bold tracking-wider px-2 py-1 rounded bg-slate-900/20 text-slate-900";
+          if (icon) icon.className = "w-4 h-4 opacity-50 shrink-0 text-slate-900";
+        } else {
+          btnNode.className = "w-full text-left px-4 py-3 rounded-xl border transition-all duration-300 flex items-center justify-between group bg-slate-900/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-800/50";
+          if (spanNum) spanNum.className = "text-xs font-mono font-bold tracking-wider px-2 py-1 rounded bg-slate-800 text-teal-400 group-hover:text-teal-300";
+          if (icon) icon.className = "w-4 h-4 opacity-50 shrink-0 text-slate-400";
+        }
+      });
+
+      // Update Card Detail Elements with a subtle fade animation
+      const card = document.getElementById('day-details-card');
+      card.classList.add('opacity-40', 'scale-[0.99]');
+      
+      setTimeout(() => {
+        detailDayLabel.textContent = data.day;
+        detailTitle.innerHTML = data.title.replace(/➡️/g, '<span class="text-teal-400 mx-1.5">➔</span>');
+        detailDistance.textContent = data.distance;
+        detailRouteSummary.textContent = data.routeSummary;
+        mapRouteText.textContent = data.mapText;
+
+        // Render schedule list
+        detailSchedule.innerHTML = data.schedule.map(item => `
+          <li class="relative pb-1">
+            <span class="absolute -left-7 mt-1 w-2.5 h-2.5 rounded-full bg-teal-500 border border-slate-900"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+              <span class="text-xs font-bold text-teal-400 bg-teal-950 px-2 py-0.5 rounded border border-teal-900 w-max">${item.time}</span>
+              <p class="text-sm text-slate-200 leading-relaxed">${item.text}</p>
+            </div>
+          </li>
+        `).join('');
+
+        detailFood.innerHTML = data.food;
+        detailStay.innerHTML = data.stay;
+
+        // Update Map SVG Overlay Route
+        routeHighlightPath.setAttribute('d', data.routePath);
+
+        // Update Map Pins Highlighted state
+        const allPins = ["Taichung", "Changhua", "Tainan", "Kaohsiung", "Kenting", "Taitung", "Hualien", "Yilan", "Taipei", "Jiufen", "Miaoli"];
+        allPins.forEach(pin => {
+          const pinEl = document.getElementById(`pin-${pin}`);
+          if (pinEl) {
+            if (data.activePins.includes(pin)) {
+              pinEl.setAttribute('fill', '#14b8a6'); // Teal for active
+              pinEl.setAttribute('r', '7');
+              pinEl.classList.add('animate-pulse');
+            } else if (pin === 'Taichung') {
+              pinEl.setAttribute('fill', '#f43f5e'); // Taichung is always red
+              pinEl.setAttribute('r', '6');
+            } else {
+              pinEl.setAttribute('fill', '#475569'); // Dimmed grey
+              pinEl.setAttribute('r', '4');
+              pinEl.classList.remove('animate-pulse');
+            }
+          }
+        });
+
+        card.classList.remove('opacity-40', 'scale-[0.99]');
+        lucide.createIcons();
+      }, 150);
+    }
+
+    // --- Budget Calculator Logic ---
+    const inputPeople = document.getElementById('input-people');
+    const peopleVal = document.getElementById('people-val');
+    const inputStayTier = document.getElementById('input-stay-tier');
+    const inputGas = document.getElementById('input-gas');
+    const inputFoodDay = document.getElementById('input-food-day');
+    const inputTickets = document.getElementById('input-tickets');
+    const totalCostEl = document.getElementById('total-cost');
+    const perPersonCostEl = document.getElementById('per-person-cost');
+
+    // Calculate budget based on choices
+    function calculateBudget() {
+      const p = parseInt(inputPeople.value);
+      peopleVal.textContent = p;
+
+      const stayCostPerNight = parseInt(inputStayTier.value);
+      const totalNights = 9;
+      
+      const roomsNeeded = Math.ceil(p / 2);
+      const totalStayCost = stayCostPerNight * totalNights * roomsNeeded;
+
+      const gasCost = parseInt(inputGas.value) || 0;
+      const foodCostPerDay = parseInt(inputFoodDay.value) || 0;
+      const totalFoodCost = foodCostPerDay * 10 * p;
+      const ticketCostTotal = (parseInt(inputTickets.value) || 0) * p;
+
+      const totalCost = totalStayCost + gasCost + totalFoodCost + ticketCostTotal;
+      const perPerson = Math.round(totalCost / p);
+
+      totalCostEl.textContent = `$${totalCost.toLocaleString()}`;
+      perPersonCostEl.textContent = `$${perPerson.toLocaleString()}`;
+    }
+
+    // Bind Budget Event Listeners
+    [inputPeople, inputStayTier, inputGas, inputFoodDay, inputTickets].forEach(el => {
+      el.addEventListener('input', calculateBudget);
+      el.addEventListener('change', calculateBudget);
+    });
+
+    // --- Packing Checklist Logic ---
+    const checklistProgress = document.getElementById('checklist-progress');
+    const checkboxes = document.querySelectorAll('.checklist-item');
+
+    function updateChecklistProgress() {
+      const total = checkboxes.length;
+      let checkedCount = 0;
+      checkboxes.forEach(cb => {
+        if (cb.checked) checkedCount++;
+      });
+      const percent = Math.round((checkedCount / total) * 100);
+      checklistProgress.textContent = `${percent}% 已準備`;
+      
+      if (percent === 100) {
+        checklistProgress.className = "text-xs text-emerald-400 font-bold bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 animate-bounce";
+      } else {
+        checklistProgress.className = "text-xs text-slate-400";
+      }
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', updateChecklistProgress);
+    });
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      initButtons();
+      selectDay(0);
+      calculateBudget();
+      updateChecklistProgress();
+      initSpeechRecognition();
+    });
+  </script>
+</body>
+</html>
